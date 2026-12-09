@@ -22,7 +22,7 @@ class ListProducts extends ListRecords
                 ->color('warning')
                 ->requiresConfirmation()
                 ->modalHeading('Alle Produkte mit Digitec abgleichen')
-                ->modalDescription('Alle Produkte werden mit Digitec abgeglichen. Produkte, die dort nicht existieren, werden unwiderruflich gelöscht.')
+                ->modalDescription('Alle Produkte werden mit Digitec abgeglichen. Nur bei einem bestätigten 404 werden sie aus dem Katalog entfernt.')
                 ->action(function (): void {
                     $service = app(DigitecSyncService::class);
                     $results = $service->syncAll();

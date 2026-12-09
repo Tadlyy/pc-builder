@@ -3,41 +3,48 @@
 @php
     $spec = $product->specs;
     $lines = [];
+    $formatSpec = function (string $key, string $unit = '') use ($spec): string {
+        $value = $spec[$key] ?? 'nicht verfügbar';
+
+        return $value === 'nicht verfügbar' ? $value : $value.$unit;
+    };
 
     switch ($product->category->slug) {
         case 'cpu':
             $lines[] = 'Socket '.($spec['socket'] ?? '?');
             $lines[] = ($spec['cores'] ?? '?').' Kerne / '.($spec['threads'] ?? '?').' Threads';
             $lines[] = 'Boost: '.($spec['boost_clock'] ?? '?');
-            $lines[] = 'TDP: '.($spec['tdp'] ?? '?');
+            $lines[] = 'TDP: '.$formatSpec('tdp', ' W');
             break;
         case 'mainboard':
             $lines[] = 'Socket '.($spec['socket'] ?? '?').' · '.($spec['chipset'] ?? '?');
             $lines[] = 'Formfaktor: '.($spec['form_factor'] ?? '?');
-            $lines[] = ($spec['memory_type'] ?? '?').' · '.($spec['memory_slots'] ?? '?').' Slots · max. '.($spec['memory_max'] ?? '?').' GB';
+            $lines[] = ($spec['memory_type'] ?? 'nicht verfügbar').' · '.$formatSpec('memory_slots', ' Slots').' · max. '.$formatSpec('memory_max', ' GB');
             break;
         case 'ram':
             $lines[] = 'Typ: '.($spec['type'] ?? '?').' · '.($spec['speed'] ?? '?');
-            $lines[] = 'Kapazität: '.($spec['capacity'] ?? '?').' GB ('.($spec['sticks'] ?? '?').' Riegel)';
+            $lines[] = 'Kapazität: '.$formatSpec('capacity', ' GB').' ('.$formatSpec('sticks', ' Riegel').')';
             break;
         case 'gpu':
-            $lines[] = 'VRAM: '.($spec['vram'] ?? '?').' GB';
-            $lines[] = 'Länge: '.($spec['length_mm'] ?? '?').' mm · Verbrauch: '.($spec['wattage'] ?? '?').' W';
-            $lines[] = 'Empf. Netzteil: '.($spec['recommended_psu'] ?? '?').' W';
+            $lines[] = 'VRAM: '.$formatSpec('vram', ' GB');
+            $lines[] = 'Länge: '.$formatSpec('length_mm', ' mm').' · Verbrauch: '.$formatSpec('wattage', ' W');
+            $lines[] = 'Empf. Netzteil: '.$formatSpec('recommended_psu', ' W');
             break;
         case 'netzteil':
-            $lines[] = 'Leistung: '.($spec['wattage'] ?? '?').' W';
-            $lines[] = 'Effizienz: '.($spec['efficiency'] ?? '?');
-            $lines[] = $spec['modular'] ?? false ? 'Voll-modular' : 'Nicht modular';
+            $lines[] = 'Leistung: '.$formatSpec('wattage', ' W');
+            $lines[] = 'Effizienz: '.($spec['efficiency'] ?? 'nicht verfügbar');
+            $lines[] = ! isset($spec['modular']) || $spec['modular'] === 'nicht verfügbar'
+                ? 'Modularität: nicht verfügbar'
+                : ($spec['modular'] ? 'Voll-modular' : 'Nicht modular');
             break;
         case 'ssd':
-            $lines[] = 'Kapazität: '.($spec['capacity_gb'] ?? '?').' GB';
+            $lines[] = 'Kapazität: '.$formatSpec('capacity_gb', ' GB');
             $lines[] = ($spec['interface'] ?? '?').' · '.($spec['form_factor'] ?? '?');
             break;
         case 'gehaeuse':
             $lines[] = 'Formfaktor: '.($spec['form_factor'] ?? '?');
-            $lines[] = 'GPU max.: '.($spec['max_gpu_length'] ?? '?').' mm';
-            $lines[] = 'PSU max.: '.($spec['max_psu_length'] ?? '?').' mm';
+            $lines[] = 'GPU max.: '.$formatSpec('max_gpu_length', ' mm');
+            $lines[] = 'PSU max.: '.$formatSpec('max_psu_length', ' mm');
             break;
     }
 @endphp
@@ -60,7 +67,11 @@
             </div>
             <div class="flex shrink-0 flex-col items-end gap-1.5">
                 <span class="rounded-full bg-black/[0.05] dark:bg-white/[0.08] px-3 py-1 text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                    {{ number_format($product->price, 2, ',', '') }} CHF
+                    @if ($product->in_stock && $product->price !== null)
+                        {{ number_format($product->price, 2, ',', '') }} CHF
+                    @else
+                        Nicht auf Lager
+                    @endif
                 </span>
                 @if ($product->url)
                     <a href="{{ $product->url }}" target="_blank" rel="noopener"

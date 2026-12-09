@@ -41,6 +41,12 @@ class ConfiguratorController extends Controller
 
     public function add(Product $product): RedirectResponse
     {
+        if (! $product->in_stock) {
+            return redirect()
+                ->route('configurator.index')
+                ->with('error', $product->name.' ist aktuell nicht auf Lager.');
+        }
+
         $selected = $this->selectedProducts();
         $result = $this->compatibility->checkAdd($selected, $product);
 

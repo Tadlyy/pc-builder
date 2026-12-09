@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 
 class CompatibilityService
 {
-    private const FORM_FACTOR_ORDER = ['ITX' => 0, 'mATX' => 1, 'ATX' => 2];
+    private const FORM_FACTOR_ORDER = ['ITX' => 0, 'mATX' => 1, 'ATX' => 2, 'E-ATX' => 3];
 
     /**
      * Validate a set of products and report compatibility issues.
@@ -45,7 +45,7 @@ class CompatibilityService
         $wattageUsed = (int) $products->sum(fn (Product $product): int => $product->category->slug !== 'netzteil' ? $product->wattage : 0);
         $wattageCapacity = $psu !== null ? $psu->wattage : 0;
 
-        if ($psu !== null && $wattageUsed > $wattageCapacity) {
+        if ($psu !== null && $wattageCapacity > 0 && $wattageUsed > $wattageCapacity) {
             $issues[] = 'Netzteil zu schwach: Der PC benötigt mindestens '.$wattageUsed.' W, das gewählte Netzteil bietet nur '.$wattageCapacity.' W.';
         }
 
@@ -100,7 +100,7 @@ class CompatibilityService
         $cpuSocket = (string) ($cpu->specs['socket'] ?? '');
         $boardSocket = (string) ($mainboard->specs['socket'] ?? '');
 
-        if ($cpuSocket !== '' && $cpuSocket !== $boardSocket) {
+        if ($this->isKnownSpecification($cpuSocket) && $this->isKnownSpecification($boardSocket) && $cpuSocket !== $boardSocket) {
             $issues[] = 'Sockel-Konflikt: Der '.$cpu->name.' nutzt den Sockel '.$cpuSocket.', das Mainboard '.$mainboard->name.' aber den Sockel '.$boardSocket.'.';
         }
     }
@@ -113,19 +113,19 @@ class CompatibilityService
         $ramType = (string) ($ram->specs['type'] ?? '');
         $boardType = (string) ($mainboard->specs['memory_type'] ?? '');
 
-        if ($ramType !== '' && $ramType !== $boardType) {
+        if ($this->isKnownSpecification($ramType) && $this->isKnownSpecification($boardType) && $ramType !== $boardType) {
             $issues[] = 'RAM-Konflikt: '.$ramType.'-Riegel passen nicht in ein '.$boardType.'-Mainboard.';
         }
 
         $ramSticks = (int) ($ram->specs['sticks'] ?? 0);
         $boardSlots = (int) ($mainboard->specs['memory_slots'] ?? 0);
-        if ($ramSticks > $boardSlots || $boardSlots === 0) {
+        if ($this->isKnownSpecification($ram->specs['sticks'] ?? null) && $this->isKnownSpecification($mainboard->specs['memory_slots'] ?? null) && $ramSticks > $boardSlots) {
             $issues[] = 'RAM-Slots: Das Kit benötigt '.$ramSticks.' Steckplätze, das Mainboard bietet nur '.$boardSlots.'.';
         }
 
         $ramCapacity = (int) ($ram->specs['capacity'] ?? 0);
         $boardMax = (int) ($mainboard->specs['memory_max'] ?? 0);
-        if ($boardMax > 0 && $ramCapacity > $boardMax) {
+        if ($this->isKnownSpecification($ram->specs['capacity'] ?? null) && $this->isKnownSpecification($mainboard->specs['memory_max'] ?? null) && $boardMax > 0 && $ramCapacity > $boardMax) {
             $issues[] = 'RAM-Kapazität: '.$ramCapacity.' GB übersteigt das Maximum des Mainboards von '.$boardMax.' GB.';
         }
     }
@@ -138,7 +138,7 @@ class CompatibilityService
         $boardOrder = $this->formFactorOrder($mainboard->specs['form_factor'] ?? '');
         $caseOrder = $this->formFactorOrder($case->specs['form_factor'] ?? '');
 
-        if ($boardOrder > $caseOrder) {
+        if ($boardOrder >= 0 && $caseOrder >= 0 && $boardOrder > $caseOrder) {
             $boardFormFactor = $mainboard->specs['form_factor'];
             $caseFormFactor = $case->specs['form_factor'];
             $issues[] = 'Formfaktor: Ein '.$boardFormFactor.'-Mainboard passt nicht in ein '.$caseFormFactor.'-Gehäuse.';
@@ -153,7 +153,7 @@ class CompatibilityService
         $gpuLength = (int) ($gpu->specs['length_mm'] ?? 0);
         $maxLength = (int) ($case->specs['max_gpu_length'] ?? 0);
 
-        if ($gpuLength > $maxLength && $maxLength > 0) {
+        if ($this->isKnownSpecification($gpu->specs['length_mm'] ?? null) && $this->isKnownSpecification($case->specs['max_gpu_length'] ?? null) && $gpuLength > $maxLength && $maxLength > 0) {
             $issues[] = 'Grafikkarte zu lang: '.$gpuLength.' mm passen nicht in das Gehäuse (max. '.$maxLength.' mm).';
         }
     }
@@ -161,5 +161,16 @@ class CompatibilityService
     private function formFactorOrder(mixed $formFactor): int
     {
         return self::FORM_FACTOR_ORDER[$formFactor] ?? -1;
+    }
+
+    private function isKnownSpecification(mixed $value): bool
+    {
+        if (! is_scalar($value)) {
+            return false;
+        }
+
+        $normalized = mb_strtolower(trim((string) $value));
+
+        return $normalized !== '' && ! in_array($normalized, ['nicht verfügbar', 'info nicht verfügbar', 'n/a', 'unknown'], true);
     }
 }

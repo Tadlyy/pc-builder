@@ -62,7 +62,7 @@
                                 </div>
                                 <div class="flex shrink-0 items-center gap-3">
                                     <span class="text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                                        {{ number_format($product->price, 2, ',', '') }} CHF
+                                        {{ $product->price !== null ? number_format($product->price, 2, ',', '').' CHF' : 'Nicht auf Lager' }}
                                     </span>
                                     <form method="POST" action="{{ route('configurator.remove', $product) }}">
                                         @csrf
@@ -132,6 +132,7 @@
                                     <form method="POST" action="{{ route('configurator.add', $product) }}" class="w-full">
                                         @csrf
                                         <button type="submit"
+                                            @disabled(! $product->in_stock)
                                             class="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-200 active:scale-95
                                                 {{ $isThisSelected
                                                     ? 'bg-[#0071e3] dark:bg-[#0071e3] text-white hover:bg-[#0077ed] dark:hover:bg-[#2997ff] shadow-sm'
@@ -141,6 +142,8 @@
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                                                 </svg>
                                                 <span>Gewählt (erneut wählen)</span>
+                                            @elseif (! $product->in_stock)
+                                                <span>Nicht auf Lager</span>
                                             @else
                                                 <span>Auswählen</span>
                                             @endif
