@@ -102,7 +102,7 @@
                                     </span>
                                 @endif
                                 <span class="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                                    {{ number_format($product->price * ($product->pivot->quantity ?? 1), 2, ',', '') }} CHF
+                                    {{ $product->price !== null ? number_format($product->price * ($product->pivot->quantity ?? 1), 2, ',', '').' CHF' : 'Nicht auf Lager' }}
                                 </span>
                             </div>
                         </li>

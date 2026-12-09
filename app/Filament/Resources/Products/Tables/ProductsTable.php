@@ -32,6 +32,7 @@ class ProductsTable
                 TextColumn::make('price')
                     ->label('Preis')
                     ->money('CHF')
+                    ->placeholder('Nicht auf Lager')
                     ->sortable(),
                 IconColumn::make('in_stock')
                     ->label('Lager')
@@ -56,7 +57,7 @@ class ProductsTable
                     ->color('warning')
                     ->requiresConfirmation()
                     ->modalHeading('Produkt mit Digitec abgleichen')
-                    ->modalDescription('Das Produkt wird mit Digitec abgeglichen. Falls es dort nicht existiert, wird es gelöscht.')
+                    ->modalDescription('Das Produkt wird mit Digitec abgeglichen. Nur bei einem bestätigten 404 wird es aus dem Katalog entfernt.')
                     ->action(function (Product $record): void {
                         $service = app(DigitecSyncService::class);
                         $result = $service->syncProduct($record);
