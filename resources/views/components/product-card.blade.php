@@ -42,10 +42,7 @@
     }
 @endphp
 
-<div class="group relative flex flex-col justify-between rounded-3xl border transition-all duration-300 p-5 sm:p-6
-    {{ $isSelected
-        ? 'border-[#0071e3] dark:border-[#2997ff] bg-gradient-to-b from-[#f7faff] to-white dark:from-[#0d1e34] dark:to-[#161618] ring-1 ring-[#0071e3] dark:ring-[#2997ff]/40 shadow-[0_8px_30px_rgba(0,113,227,0.12)] dark:shadow-[0_0_30px_rgba(41,151,255,0.15)]'
-        : 'border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] hover:-translate-y-0.5' }}">
+<article class="product-card group relative flex flex-col justify-between border p-5 sm:p-6 {{ $isSelected ? 'border-[#547a59] bg-[#547a59]/[0.05] ring-1 ring-[#547a59]/50 dark:border-[#9fc3a2] dark:bg-[#9fc3a2]/[0.06]' : '' }}">
 
     <div>
         <!-- Card Header: Category & Price -->
@@ -59,7 +56,7 @@
                 </h3>
             </div>
             <div class="flex shrink-0 flex-col items-end gap-1.5">
-                <span class="rounded-full bg-black/[0.05] dark:bg-white/[0.08] px-3 py-1 text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
+                <span class="text-sm font-semibold tabular-nums text-[#20231f] dark:text-[#f2f3ee]">
                     {{ number_format($product->price, 2, ',', '') }} CHF
                 </span>
                 @if ($product->url)
@@ -75,11 +72,11 @@
         </div>
 
         <!-- Specifications Box -->
-        <div class="mt-4 rounded-2xl bg-[#fbfbfd] dark:bg-[#1c1c1e] p-3 border border-black/[0.03] dark:border-white/[0.05]">
-            <ul class="space-y-1 text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
+        <div class="spec-lines mt-4 pt-3">
+            <ul class="space-y-1.5 text-xs text-[#62665f] dark:text-[#b2b7ad]">
                 @foreach ($lines as $line)
-                    <li class="flex items-center gap-2">
-                        <span class="h-1 w-1 rounded-full bg-[#86868b] dark:bg-[#737378]"></span>
+                    <li class="flex items-center gap-2.5">
+                        <span class="h-1 w-1 shrink-0 rounded-full bg-[#547a59] dark:bg-[#9fc3a2]"></span>
                         <span class="truncate">{{ $line }}</span>
                     </li>
                 @endforeach
@@ -91,4 +88,4 @@
     <div class="mt-5 flex items-end">
         {{ $slot }}
     </div>
-</div>
+</article>

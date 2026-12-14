@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
-#[Fillable(['user_id', 'title', 'total_price', 'is_public', 'share_token'])]
+#[Fillable(['user_id', 'title', 'total_price', 'is_public', 'share_token', 'is_complete', 'photo_path'])]
 class Build extends Model
 {
     /** @use HasFactory<BuildFactory> */
@@ -38,6 +38,7 @@ class Build extends Model
         return [
             'total_price' => 'float',
             'is_public' => 'boolean',
+            'is_complete' => 'boolean',
         ];
     }
 }

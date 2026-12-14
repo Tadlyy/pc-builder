@@ -1,186 +1,101 @@
 @extends('layouts.app')
 
-@section('title', 'PC Builder – Baue deinen Traum-PC')
+@section('title', 'PC Builder – Dein PC, passend zusammengestellt')
 
 @section('content')
-    <!-- Hero Section -->
-    <section class="relative pt-6 pb-12 sm:pt-12 sm:pb-16 lg:pb-20">
-        <!-- Subtle Apple Radial Background Ambient Glow (Light & Dark) -->
-        <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-full max-w-4xl h-72 bg-gradient-to-b from-[#0071e3]/10 dark:from-[#2997ff]/15 via-transparent to-transparent blur-3xl rounded-full"></div>
-
-        <div class="relative grid gap-12 lg:grid-cols-12 lg:items-center">
-            <!-- Left Column: Copy & CTAs -->
-            <div class="lg:col-span-7 space-y-6 animate-fade-in-up">
-                <div class="inline-flex items-center gap-2 rounded-full border border-black/[0.06] dark:border-white/[0.1] bg-white/80 dark:bg-[#161618]/80 px-3.5 py-1 text-xs font-medium text-[#1d1d1f] dark:text-[#f5f5f7] shadow-sm backdrop-blur-md">
-                    <span class="flex h-2 w-2 rounded-full bg-[#0071e3] dark:bg-[#2997ff] animate-pulse"></span>
-                    <span>Live-Kompatibilitätsprüfung v2.0</span>
-                </div>
-
-                <h1 class="text-4xl sm:text-6xl lg:text-[66px] font-extrabold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] leading-[1.06]">
-                    Baue deinen <br class="hidden sm:inline">
-                    <span class="bg-gradient-to-r from-[#1d1d1f] via-[#0071e3] to-[#1d1d1f] dark:from-white dark:via-[#2997ff] dark:to-[#a1a1a6] bg-clip-text text-transparent">perfekten PC.</span>
+    <div class="animate-fade-in-up">
+        <section class="grid gap-10 border-b border-black/10 pb-10 pt-6 dark:border-white/10 sm:gap-12 sm:pb-14 sm:pt-12 lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-16">
+            <div class="animate-fade-in-up lg:col-span-6">
+                <p class="mb-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#547a59] dark:text-[#9fc3a2]">PC Builder <span class="px-1 text-[#a4a99f]">/</span> Schweiz</p>
+                <h1 class="max-w-xl text-5xl font-semibold leading-[1.02] tracking-[-0.055em] text-[#20231f] dark:text-[#f2f3ee] sm:text-6xl lg:text-[68px]">
+                    Dein PC.<br>
+                    <span class="text-[#547a59] dark:text-[#9fc3a2]">Dein eigener Build.</span>
                 </h1>
-
-                <p class="text-lg sm:text-xl font-normal text-[#86868b] dark:text-[#a1a1a6] leading-relaxed max-w-xl">
-                    Präzise abgestimmt. Automatisch validiert. Sockel, RAM-Generation, GPU-Länge und Netzteil-Wattage werden bei jedem Schritt in Echtzeit geprüft.
+                <p class="mt-6 max-w-md text-base leading-7 text-[#62665f] dark:text-[#b2b7ad]">
+                    Wähle deine Komponenten. Wir helfen dir, sie passend zusammenzustellen.
                 </p>
-
-                <div class="pt-2 flex flex-wrap items-center gap-3.5">
-                    <a href="{{ route('configurator.index') }}"
-                        class="group inline-flex items-center gap-2 rounded-full bg-[#0071e3] dark:bg-[#0071e3] px-7 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0077ed] dark:hover:bg-[#2997ff] transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 dark:hover:shadow-[0_0_28px_rgba(41,151,255,0.4)] hover:-translate-y-0.5 active:scale-95">
-                        <span>Konfiguration starten</span>
-                        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                        </svg>
+                <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a href="{{ route('configurator.index') }}" class="group inline-flex items-center gap-2 border-b border-[#547a59] pb-1.5 text-sm font-semibold text-[#3d6643] transition-colors hover:text-[#20231f] dark:text-[#a8d0ad] dark:hover:text-white">
+                        Konfigurator öffnen
+                        <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
                     </a>
-                    <a href="{{ route('catalog.index') }}"
-                        class="inline-flex items-center gap-2 rounded-full border border-black/[0.1] dark:border-white/[0.15] bg-white/80 dark:bg-white/[0.06] backdrop-blur-md px-7 py-3.5 text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] shadow-sm hover:bg-[#fbfbfd] dark:hover:bg-white/[0.12] hover:border-black/[0.2] dark:hover:border-white/[0.25] transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
-                        Hardware-Katalog
-                    </a>
-                </div>
-
-                <div class="pt-4 flex flex-wrap items-center gap-6 text-xs text-[#86868b] dark:text-[#737378]">
-                    <div class="flex items-center gap-2">
-                        <svg class="h-4 w-4 text-[#34c759]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>Keine Fehlkäufe</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="h-4 w-4 text-[#34c759]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>Schweizer Preise (CHF)</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <svg class="h-4 w-4 text-[#34c759]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>Sofort teilbar</span>
-                    </div>
+                    <a href="{{ route('catalog.index') }}" class="text-sm font-medium text-[#62665f] transition-colors hover:text-[#20231f] dark:text-[#b2b7ad] dark:hover:text-white">Zum Katalog</a>
                 </div>
             </div>
 
-            <!-- Right Column: Apple Bento Grid Stats (Light & Dark) -->
-            <div class="lg:col-span-5 grid grid-cols-2 gap-4 animate-fade-in-up" style="animation-delay: 100ms;">
-                <div class="group rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between h-40">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold tracking-wider uppercase text-[#86868b] dark:text-[#a1a1a6]">Kategorien</span>
-                        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-black/[0.04] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white transition-transform group-hover:scale-110">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/>
-                            </svg>
+            @if ($featuredBuilds->isNotEmpty())
+                <section class="lg:col-span-6" aria-label="Fertige Builds aus der Community" data-build-carousel>
+                    <div class="relative overflow-hidden rounded-lg bg-[#171916]">
+                        @foreach ($featuredBuilds as $index => $build)
+                            <figure data-carousel-slide @if ($index > 0) hidden @endif aria-hidden="{{ $index > 0 ? 'true' : 'false' }}" class="build-carousel-slide relative {{ $index === 0 ? 'is-active' : '' }}">
+                                <a href="{{ route('builds.shared', $build->share_token) }}" class="group block">
+                                    <img src="{{ asset('storage/'.$build->photo_path) }}" alt="Foto des Builds {{ $build->title }}" class="block aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.02] sm:aspect-[5/4] lg:aspect-[4/5]">
+                                    <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></span>
+                                    <figcaption class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+                                        <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-white/70">Fertiger Build · {{ $build->user->name }}</span>
+                                        <span class="mt-2 block text-xl font-semibold tracking-tight sm:text-2xl">{{ $build->title }}</span>
+                                        <span class="mt-1 block text-sm text-white/75">{{ number_format($build->total_price, 2, ',', '') }} CHF · {{ $build->products_count }} Komponenten</span>
+                                    </figcaption>
+                                </a>
+                            </figure>
+                        @endforeach
+
+                        @if ($featuredBuilds->count() > 1)
+                            <div class="absolute right-4 top-4 flex items-center gap-2 sm:right-5 sm:top-5">
+                                <button type="button" data-carousel-previous aria-label="Vorheriger Build" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/></svg>
+                                </button>
+                                <button type="button" data-carousel-next aria-label="Nächster Build" class="flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur transition hover:bg-black/60">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+                                </button>
+                            </div>
+                        @endif
+                    </div>
+
+                    @if ($featuredBuilds->count() > 1)
+                        <div class="mt-3 flex items-center justify-between gap-4 text-[10px] uppercase tracking-[0.15em] text-[#777c73] dark:text-[#aab0a5]">
+                            <div class="flex items-center gap-2" aria-label="Build-Foto auswählen">
+                                @foreach ($featuredBuilds as $index => $build)
+                                    <button type="button" data-carousel-indicator aria-label="Build {{ $index + 1 }} anzeigen" aria-current="{{ $index === 0 ? 'true' : 'false' }}" class="h-1.5 w-5 rounded-full bg-[#547a59]/25 transition aria-[current=true]:bg-[#547a59] dark:bg-white/20 dark:aria-[current=true]:bg-[#9fc3a2]"></button>
+                                @endforeach
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span>Neue Ansicht alle 20 Sek.</span>
+                                <button type="button" data-carousel-toggle aria-pressed="false" class="underline decoration-current/40 underline-offset-4 transition hover:text-[#547a59] dark:hover:text-[#9fc3a2]">Pausieren</button>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <p class="text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">7</p>
-                        <p class="mt-0.5 text-xs text-[#86868b] dark:text-[#737378]">Komponenten-Module</p>
-                    </div>
+                    @else
+                        <p class="mt-3 text-[10px] uppercase tracking-[0.15em] text-[#777c73] dark:text-[#aab0a5]">Ein Build aus der Community</p>
+                    @endif
+                </section>
+            @else
+                <div class="flex min-h-64 flex-col justify-end border-y border-black/10 py-6 dark:border-white/10 lg:col-span-6 lg:min-h-80 lg:py-8">
+                    <span class="text-xs font-semibold uppercase tracking-[0.16em] text-[#547a59] dark:text-[#9fc3a2]">Community-Galerie</span>
+                    <p class="mt-3 max-w-sm text-2xl font-medium leading-snug tracking-tight text-[#20231f] dark:text-[#f2f3ee]">Hier erscheinen fertige Builds mit Fotos, sobald sie öffentlich geteilt werden.</p>
+                    <a href="{{ auth()->check() ? route('dashboard') : route('builds.public') }}" class="mt-5 inline-flex w-fit items-center gap-2 border-b border-[#547a59] pb-1 text-sm font-semibold text-[#3d6643] dark:text-[#a8d0ad]">{{ auth()->check() ? 'Meine Builds öffnen' : 'Builds entdecken' }} <span aria-hidden="true">↗</span></a>
                 </div>
+            @endif
+        </section>
 
-                <div class="group rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between h-40">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold tracking-wider uppercase text-[#86868b] dark:text-[#a1a1a6]">Validierung</span>
-                        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 transition-transform group-hover:scale-110">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <p class="text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">100%</p>
-                        <p class="mt-0.5 text-xs text-[#86868b] dark:text-[#737378]">Kompatibilitäts-Garantie</p>
-                    </div>
-                </div>
-
-                <div class="group rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between h-40">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold tracking-wider uppercase text-[#86868b] dark:text-[#a1a1a6]">Plattformen</span>
-                        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#0071e3] dark:text-[#2997ff] transition-transform group-hover:scale-110">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <p class="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">AM5 · LGA</p>
-                        <p class="mt-0.5 text-xs text-[#86868b] dark:text-[#737378]">Echtzeit-Sockelprüfung</p>
-                    </div>
-                </div>
-
-                <div class="group rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between h-40">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold tracking-wider uppercase text-[#86868b] dark:text-[#a1a1a6]">Flexibel</span>
-                        <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-purple-50 dark:bg-purple-500/15 text-purple-600 dark:text-purple-400 transition-transform group-hover:scale-110">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <p class="text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">∞</p>
-                        <p class="mt-0.5 text-xs text-[#86868b] dark:text-[#737378]">Modular &amp; Erweiterbar</p>
-                    </div>
-                </div>
+        <section class="grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-8">
+            <div class="lg:col-span-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#777c73] dark:text-[#92988e]">So funktioniert’s</p>
+                <h2 class="mt-3 max-w-sm text-2xl font-semibold tracking-tight text-[#20231f] dark:text-[#f2f3ee] sm:text-3xl">Von der Idee zum passenden Build.</h2>
             </div>
-        </div>
-    </section>
-
-    <!-- How it works (Apple 3-Step Section) -->
-    <section class="mt-8 pt-12 border-t border-black/[0.06] dark:border-white/[0.08]">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff]">Einfach &amp; Durchdacht</h2>
-            <p class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">In drei Schritten zum fertigen System.</p>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-3">
-            <div class="group rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-7 shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-black/[0.04] dark:bg-white/[0.08] text-sm font-bold text-[#1d1d1f] dark:text-[#f5f5f7] group-hover:bg-[#1d1d1f] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-[#1d1d1f] transition-colors duration-300">
-                        01
-                    </span>
-                    <h3 class="mt-5 text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">Komponenten wählen</h3>
-                    <p class="mt-2 text-sm text-[#86868b] dark:text-[#a1a1a6] leading-relaxed">
-                        Wähle CPU, Mainboard, RAM, Grafikkarte, Netzteil, SSD und Gehäuse aus unserem ständig aktualisierten Hardware-Katalog.
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-black/[0.04] dark:border-white/[0.06] text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] flex items-center gap-1.5">
-                    <span>Auswahl starten</span>
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </div>
-            </div>
-
-            <div class="group rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-7 shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-black/[0.04] dark:bg-white/[0.08] text-sm font-bold text-[#1d1d1f] dark:text-[#f5f5f7] group-hover:bg-[#1d1d1f] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-[#1d1d1f] transition-colors duration-300">
-                        02
-                    </span>
-                    <h3 class="mt-5 text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">Automatische Prüfung</h3>
-                    <p class="mt-2 text-sm text-[#86868b] dark:text-[#a1a1a6] leading-relaxed">
-                        Sockel-Passung, RAM-Typ, Gehäuse-Abmessungen und Gesamt-Wattbedarf werden im Hintergrund in Echtzeit validiert.
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-black/[0.04] dark:border-white/[0.06] text-xs font-semibold text-[#34c759] flex items-center gap-1.5">
-                    <span>100% Validiert</span>
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                </div>
-            </div>
-
-            <div class="group rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-7 shadow-apple dark:shadow-apple-dark hover:shadow-apple-hover dark:hover:border-white/[0.18] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
-                <div>
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-black/[0.04] dark:bg-white/[0.08] text-sm font-bold text-[#1d1d1f] dark:text-[#f5f5f7] group-hover:bg-[#1d1d1f] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-[#1d1d1f] transition-colors duration-300">
-                        03
-                    </span>
-                    <h3 class="mt-5 text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">Speichern &amp; Teilen</h3>
-                    <p class="mt-2 text-sm text-[#86868b] dark:text-[#a1a1a6] leading-relaxed">
-                        Speichere deine Konfiguration in deinem Benutzerkonto und erstelle mit einem Klick einen öffentlichen Teilen-Link für Freunde.
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-black/[0.04] dark:border-white/[0.06] text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] flex items-center gap-1.5">
-                    <span>Community Builds</span>
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </div>
-            </div>
-        </div>
-    </section>
+            <ol class="lg:col-span-8">
+                <li class="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-black/10 py-5 dark:border-white/10 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                    <span class="font-mono text-sm text-[#547a59] dark:text-[#9fc3a2]">01</span>
+                    <div><h3 class="font-semibold text-[#20231f] dark:text-[#f2f3ee]">Komponenten auswählen</h3><p class="mt-1 text-sm leading-6 text-[#72766e] dark:text-[#aab0a5]">Finde CPU, Grafikkarte, Speicher und die restlichen Teile im Katalog.</p></div>
+                </li>
+                <li class="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-black/10 py-5 dark:border-white/10 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                    <span class="font-mono text-sm text-[#547a59] dark:text-[#9fc3a2]">02</span>
+                    <div><h3 class="font-semibold text-[#20231f] dark:text-[#f2f3ee]">Kompatibilität prüfen</h3><p class="mt-1 text-sm leading-6 text-[#72766e] dark:text-[#aab0a5]">Der Konfigurator weist auf wichtige Passform- und Leistungsfragen hin.</p></div>
+                </li>
+                <li class="grid grid-cols-[2.5rem_1fr] gap-4 border-y border-black/10 py-5 dark:border-white/10 sm:grid-cols-[3rem_1fr] sm:gap-6">
+                    <span class="font-mono text-sm text-[#547a59] dark:text-[#9fc3a2]">03</span>
+                    <div><h3 class="font-semibold text-[#20231f] dark:text-[#f2f3ee]">Build speichern oder teilen</h3><p class="mt-1 text-sm leading-6 text-[#72766e] dark:text-[#aab0a5]">Melde dich an, um deine Konfiguration aufzubewahren und weiterzugeben.</p></div>
+                </li>
+            </ol>
+        </section>
+    </div>
 @endsection

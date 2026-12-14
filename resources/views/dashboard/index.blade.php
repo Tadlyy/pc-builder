@@ -22,6 +22,11 @@
             </div>
         </div>
 
+        <nav aria-label="Build-Bereiche" class="flex gap-6 border-b border-black/10 dark:border-white/10">
+            <a href="{{ route('builds.public') }}" class="border-b-2 border-transparent px-1 py-3 text-sm font-medium text-[#72766e] transition hover:text-[#20231f] dark:text-[#aab0a5] dark:hover:text-white">Öffentliche Builds</a>
+            <a href="{{ route('dashboard') }}" aria-current="page" class="border-b-2 border-[#547a59] px-1 py-3 text-sm font-semibold text-[#3d6643] dark:border-[#9fc3a2] dark:text-[#a8d0ad]">Meine Builds</a>
+        </nav>
+
         <!-- Builds Grid -->
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($builds as $build)
@@ -42,6 +47,10 @@
                         <div class="mt-4 flex items-center gap-2">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-[#f5f5f7] dark:bg-[#1c1c1e] px-2.5 py-0.5 text-[11px] font-medium text-[#6e6e73] dark:text-[#a1a1a6]">
                                 <span>{{ $build->products_count }} Komponenten</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium {{ $build->is_complete ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300' }}">
+                                <span class="h-1.5 w-1.5 rounded-full {{ $build->is_complete ? 'bg-emerald-500' : 'bg-amber-500' }}"></span>
+                                {{ $build->is_complete ? 'Fertig' : 'In Arbeit' }}
                             </span>
                             @if ($build->is_public)
                                 <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">

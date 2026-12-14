@@ -21,124 +21,11 @@
         })();
     </script>
 
-    <!-- Google Fonts & Tailwind CDN -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: [
-                            '-apple-system',
-                            'BlinkMacSystemFont',
-                            '"SF Pro Text"',
-                            '"SF Pro Display"',
-                            '"SF Pro"',
-                            '"Plus Jakarta Sans"',
-                            '"Helvetica Neue"',
-                            'Helvetica',
-                            'Arial',
-                            'sans-serif'
-                        ],
-                    },
-                    colors: {
-                        apple: {
-                            canvas: '#f5f5f7',
-                            'canvas-dark': '#000000',
-                            card: '#ffffff',
-                            'card-dark': '#161618',
-                            'card-elevated-dark': '#1c1c1e',
-                            text: '#1d1d1f',
-                            'text-dark': '#f5f5f7',
-                            secondary: '#6e6e73',
-                            'secondary-dark': '#a1a1a6',
-                            tertiary: '#86868b',
-                            blue: '#0071e3',
-                            'blue-dark': '#2997ff',
-                            'blue-hover': '#0077ed',
-                            border: 'rgba(0, 0, 0, 0.08)',
-                            'border-dark': 'rgba(255, 255, 255, 0.08)',
-                            green: '#34c759',
-                            red: '#ff3b30',
-                            amber: '#ff9500',
-                        }
-                    },
-                    boxShadow: {
-                        'apple-sm': '0 2px 8px rgba(0, 0, 0, 0.04)',
-                        'apple': '0 4px 24px rgba(0, 0, 0, 0.04)',
-                        'apple-hover': '0 14px 34px rgba(0, 0, 0, 0.08)',
-                        'apple-dark': '0 4px 30px rgba(0, 0, 0, 0.5)',
-                        'apple-hover-dark': '0 16px 40px rgba(0, 0, 0, 0.7)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            letter-spacing: -0.012em;
-            scroll-behavior: smooth;
-        }
-
-        @keyframes appleFadeIn {
-            0% {
-                opacity: 0;
-                transform: translateY(14px) scale(0.992);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .animate-fade-in-up {
-            animation: appleFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .apple-glass {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-        }
-
-        .dark .apple-glass {
-            background: rgba(10, 10, 12, 0.82);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-        }
-
-        /* Apple smooth scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.15);
-            border-radius: 9999px;
-        }
-        .dark ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.18);
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 0, 0, 0.28);
-        }
-        .dark ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-full bg-[#f5f5f7] dark:bg-[#000000] text-[#1d1d1f] dark:text-[#f5f5f7] antialiased flex flex-col selection:bg-[#0071e3] selection:text-white transition-colors duration-300">
+<body class="h-full bg-[#f7f7f3] dark:bg-[#171916] text-[#20231f] dark:text-[#f2f3ee] antialiased flex flex-col selection:bg-[#547a59] selection:text-white transition-colors duration-300">
     <!-- Apple Sleek Frosted Glass Navigation -->
-    <nav class="sticky top-0 z-50 apple-glass border-b border-black/[0.06] dark:border-white/[0.08] transition-colors duration-300">
+    <nav class="sticky top-0 z-50 bg-[#f7f7f3]/95 dark:bg-[#171916]/95 border-b border-black/[0.1] dark:border-white/[0.12] transition-colors duration-300">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex h-14 items-center justify-between">
                 <!-- Brand Logo & Nav Links -->
@@ -264,7 +151,7 @@
                 PC Builder Konfigurator · Entwickelt mit Laravel &amp; Blade · Automatische Kompatibilitätsprüfung für CPU, Mainboard, RAM, GPU &amp; Netzteil
             </p>
             <p class="mt-2 text-[11px] text-[#a1a1a6] dark:text-[#525257]">
-                Design inspiriert von Apple Minimalismus · Light &amp; Dark Mode · All rights reserved.
+                PC Builder · Light &amp; Dark Mode
             </p>
         </div>
     </footer>

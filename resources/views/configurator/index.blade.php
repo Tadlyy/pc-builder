@@ -25,7 +25,7 @@
             </div>
 
             <!-- Current Selection Box (Apple Receipt Card) -->
-            <div class="rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 sm:p-7 shadow-apple dark:shadow-apple-dark">
+            <div class="border-y border-black/10 py-5 dark:border-white/10 sm:py-6">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <div class="flex h-7 w-7 items-center justify-center rounded-xl bg-black/[0.05] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-[#f5f5f7]">
@@ -41,8 +41,8 @@
                 </div>
 
                 @if ($selected->isEmpty())
-                    <div class="mt-6 rounded-2xl bg-[#fbfbfd] dark:bg-[#1c1c1e] border border-black/[0.04] dark:border-white/[0.06] p-8 text-center">
-                        <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-black/[0.04] dark:bg-white/[0.08] text-[#86868b] dark:text-[#a1a1a6]">
+                    <div class="mt-6 border-t border-black/10 py-6 text-center dark:border-white/10">
+                        <div class="mx-auto flex h-10 w-10 items-center justify-center text-[#547a59] dark:text-[#9fc3a2]">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
@@ -157,7 +157,7 @@
         <!-- Sticky Sidebar (Apple Summary Widget) -->
         <aside class="space-y-6 lg:sticky lg:top-20 lg:self-start">
             <!-- Price Summary Card -->
-            <div class="rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 sm:p-7 shadow-apple dark:shadow-apple-dark">
+            <div class="border-t-2 border-[#547a59] pt-4 dark:border-[#9fc3a2]">
                 <div class="flex items-center justify-between">
                     <h2 class="text-xs font-semibold uppercase tracking-wider text-[#86868b] dark:text-[#a1a1a6]">Zusammenfassung</h2>
                     <span class="text-xs font-medium text-[#86868b] dark:text-[#737378]">{{ $selected->count() }} Artikel</span>
@@ -257,7 +257,7 @@
 
             <!-- Save Build Card -->
             @auth
-                <form method="POST" action="{{ route('builds.store') }}" class="rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 shadow-apple dark:shadow-apple-dark">
+                <form method="POST" action="{{ route('builds.store') }}" class="border-t border-black/10 pt-5 dark:border-white/10">
                     @csrf
                     <label for="title" class="block text-xs font-semibold uppercase tracking-wider text-[#86868b] dark:text-[#a1a1a6]">Build speichern</label>
                     <input id="title" type="text" name="title" required
@@ -270,7 +270,7 @@
                     </button>
                 </form>
             @else
-                <div class="rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-6 text-center text-xs text-[#86868b] dark:text-[#a1a1a6] shadow-apple dark:shadow-apple-dark">
+                <div class="border-t border-black/10 pt-5 text-xs text-[#86868b] dark:border-white/10 dark:text-[#a1a1a6]">
                     <p class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">Möchtest du deinen Build sichern?</p>
                     <p class="mt-1">
                         <a href="{{ route('login') }}" class="font-semibold text-[#0071e3] dark:text-[#2997ff] hover:underline">Melde dich an</a>, um Zusammenstellungen dauerhaft zu speichern und öffentlich zu teilen.

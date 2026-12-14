@@ -12,6 +12,11 @@
             </p>
         </div>
 
+        <nav aria-label="Build-Bereiche" class="flex gap-6 border-b border-black/10 dark:border-white/10">
+            <a href="{{ route('builds.public') }}" aria-current="page" class="border-b-2 border-[#547a59] px-1 py-3 text-sm font-semibold text-[#3d6643] dark:border-[#9fc3a2] dark:text-[#a8d0ad]">Öffentliche Builds</a>
+            <a href="{{ route('dashboard') }}" class="border-b-2 border-transparent px-1 py-3 text-sm font-medium text-[#72766e] transition hover:text-[#20231f] dark:text-[#aab0a5] dark:hover:text-white">Meine Builds</a>
+        </nav>
+
         @if ($builds->isEmpty())
             <div class="rounded-3xl border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161618] p-12 text-center shadow-apple dark:shadow-apple-dark">
                 <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-black/[0.04] dark:bg-white/[0.08] text-[#86868b] dark:text-[#a1a1a6]">

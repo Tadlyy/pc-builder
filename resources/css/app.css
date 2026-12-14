@@ -2,33 +2,92 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --animate-fade-in-up: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --color-apple-canvas: #f5f5f7;
-    --color-apple-canvas-dark: #000000;
-    --color-apple-card: #ffffff;
-    --color-apple-card-dark: #161618;
-    --color-apple-text: #1d1d1f;
-    --color-apple-text-dark: #f5f5f7;
-    --color-apple-secondary: #6e6e73;
-    --color-apple-secondary-dark: #a1a1a6;
-    --color-apple-tertiary: #86868b;
-    --color-apple-blue: #0071e3;
-    --color-apple-blue-dark: #2997ff;
-    --color-apple-green: #34c759;
-    --color-apple-red: #ff3b30;
-    --color-apple-amber: #ff9500;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #20231f;
+    --color-paper: #f7f7f3;
+    --color-accent: #547a59;
+    --shadow-apple-sm: 0 2px 8px rgb(0 0 0 / 4%);
+    --shadow-apple: 0 4px 24px rgb(0 0 0 / 4%);
+    --shadow-apple-hover: 0 14px 34px rgb(0 0 0 / 8%);
+    --shadow-apple-dark: 0 4px 30px rgb(0 0 0 / 50%);
+    --shadow-apple-hover-dark: 0 16px 40px rgb(0 0 0 / 70%);
 }
 
-@keyframes fade-in-up {
-    from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.992);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: #f7f7f3;
+}
+
+.dark body {
+    background-color: #171916;
+}
+
+.animate-fade-in-up {
+    animation: enter 500ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.product-card {
+    border-color: rgb(32 35 31 / 12%);
+    border-radius: 0.75rem;
+    background: transparent;
+    box-shadow: none;
+    transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.product-card:hover {
+    border-color: rgb(84 122 89 / 55%);
+    background: rgb(255 255 255 / 55%);
+    transform: translateY(-2px);
+}
+
+.dark .product-card {
+    border-color: rgb(255 255 255 / 13%);
+}
+
+.dark .product-card:hover {
+    border-color: rgb(127 171 132 / 60%);
+    background: rgb(255 255 255 / 3%);
+}
+
+.spec-lines {
+    border-top: 1px solid rgb(32 35 31 / 10%);
+    background: transparent;
+}
+
+.build-carousel-slide.is-active {
+    animation: carousel-reveal 600ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes carousel-reveal {
+    from { opacity: 0; transform: scale(1.012); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.dark .spec-lines {
+    border-color: rgb(255 255 255 / 12%);
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

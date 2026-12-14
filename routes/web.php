@@ -6,9 +6,10 @@ use App\Http\Controllers\BuildController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\ConfiguratorController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => view('home'))->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/catalog/{category}', [CatalogController::class, 'show'])->name('catalog.category');
@@ -35,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/builds', [BuildController::class, 'store'])->name('builds.store');
     Route::get('/builds/{build}', [BuildController::class, 'show'])->name('builds.show');
     Route::post('/builds/{build}/share', [BuildController::class, 'share'])->name('builds.share');
+    Route::put('/builds/{build}', [BuildController::class, 'update'])->name('builds.update');
     Route::delete('/builds/{build}', [BuildController::class, 'destroy'])->name('builds.destroy');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');

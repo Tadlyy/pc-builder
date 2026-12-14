@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class BuildController extends Controller
@@ -20,6 +21,7 @@ class BuildController extends Controller
         $builds = Build::query()
             ->where('is_public', true)
             ->with(['user', 'products.category'])
+            ->withCount('products')
             ->latest()
             ->get();
 
@@ -97,9 +99,54 @@ class BuildController extends Controller
             ->with('share_url', route('builds.shared', $build->share_token));
     }
 
+    public function update(Request $request, Build $build): RedirectResponse
+    {
+        Gate::authorize('update', $build);
+
+        $validated = $request->validate([
+            'is_complete' => ['required', 'boolean'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'extensions:jpg,jpeg,png,webp', 'dimensions:max_width=4000,max_height=4000', 'max:2048'],
+        ]);
+
+        $isComplete = (bool) $validated['is_complete'];
+
+        if (! $isComplete && $request->hasFile('photo')) {
+            return back()->withErrors([
+                'photo' => 'Ein Foto kannst du nur bei einem fertigen Build hochladen.',
+            ])->withInput();
+        }
+
+        $photoPath = $build->photo_path;
+
+        if ($request->hasFile('photo')) {
+            $newPhotoPath = $request->file('photo')->store('build-photos', 'public');
+
+            if (! is_string($newPhotoPath)) {
+                return back()->with('error', 'Das Foto konnte nicht gespeichert werden. Bitte versuche es erneut.');
+            }
+
+            if ($photoPath !== null) {
+                Storage::disk('public')->delete($photoPath);
+            }
+
+            $photoPath = $newPhotoPath;
+        }
+
+        $build->update([
+            'is_complete' => $isComplete,
+            'photo_path' => $photoPath,
+        ]);
+
+        return redirect()->route('builds.show', $build)->with('success', 'Build-Status wurde aktualisiert.');
+    }
+
     public function destroy(Build $build): RedirectResponse
     {
         Gate::authorize('delete', $build);
+
+        if ($build->photo_path !== null) {
+            Storage::disk('public')->delete($build->photo_path);
+        }
 
         $build->delete();
 
